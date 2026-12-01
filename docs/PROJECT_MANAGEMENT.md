@@ -11,7 +11,7 @@
 |Test scenarios (each path inc. error)|               Python automation                |                     | Create the 1st Use Case Diagram via Camunda.io |
 | Form validation? (+ check names match) |  Confirm Op BPMN matches executable BPMN  |                     |              Set up file structure             |
 |  Plan for task 1 integration into task 2  | Traceability table                                               |                     |                 Set up CircleCI                |
-| Write up LESP into git repo       |                                                |                     |         Create supporting presentation         |
+|        |    Write up LESP into git repo                                            |                     |         Create supporting presentation         |
 | Plan for task 1 integration into task 2 |                                                |                     | Expand on processes within the initial diagram |
 |                                |                                                |                     |                 i* Diagrams                    |
 |                                |                                                |                     |                Mild Automation                 |
@@ -36,6 +36,7 @@
 | Mild Automation | [Aron](https://github.com/Noswaith) | Medium | Done | |
 | Confirm Op BPMN matches executable BPMN | [Ori](https://github.com/Orion-Machin) | Low | Ongoing | |
 | Traceability table | [Ori](https://github.com/Orion-Machin) | Medium | Ongoing | |
+| LESP | [Aron](https://github.com/Noswaith) | Low | Ongoing | |
 
 
 ## Sprint Listings
