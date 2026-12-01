@@ -8,12 +8,12 @@
 
 |              To Do             |                   In Progress                  | In Review / Testing |                      Done                      |
 |:------------------------------:|:----------------------------------------------:|:-------------------:|:----------------------------------------------:|
-|                                |               Python automation                |                     | Create the 1st Use Case Diagram via Camunda.io |
-|                                |                                                |                     |              Set up file structure             |
-|                                |                                                |                     |                 Set up CircleCI                |
-|                                |                                                |                     |         Create supporting presentation         |
-|                                |                                                |                     | Expand on processes within the initial diagram |
-|                                |                                                |                     |                 i* Diagrams                    |
+|Test scenarios (each path inc. error)|               Python automation                |                     | Create the 1st Use Case Diagram via Camunda.io |
+| Form validation? (+ check names match) |                                                |                     |              Set up file structure             |
+| Confirm Op BPMN matches executable BPMN |                                                |                     |                 Set up CircleCI                |
+| Tracibility table       |                                                |                     |         Create supporting presentation         |
+| Plan for task 1 integration into task 2 |                                                |                     | Expand on processes within the initial diagram |
+| Write up LESP into git repo  |                                                |                     |                 i* Diagrams                    |
 |                                |                                                |                     |                Mild Automation                 |
 
 
