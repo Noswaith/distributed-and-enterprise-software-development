@@ -37,7 +37,7 @@
 | Confirm Op BPMN matches executable BPMN | [Ori](https://github.com/Orion-Machin) | Low | Ongoing | |
 | Traceability table | [Ori](https://github.com/Orion-Machin) | Medium | Ongoing | |
 | LESP | [Aron](https://github.com/Noswaith), [Thomas](https://github.com/Werticus) | Low | Ongoing | |
-
+| Heavy Automation | [Aron](https://github.com/Noswaith) | High | Starting | |
 
 ## Sprint Listings
 ### Sprint 2:
