@@ -1,0 +1,27 @@
+# Local Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local credentials (keep downloaded credential files outside the repository)
+.env
+.env.*
+*.env
+*-env.sh
+*-env.txt
+*-env.ps1
+credentials*.sh
+credentials*.ps1
+credentials*.json
+credentials*.txt
+!.env.example
+
+# Local SQLite databases, including WAL/journal/SHM files
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
