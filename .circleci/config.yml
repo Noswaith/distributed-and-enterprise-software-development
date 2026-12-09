@@ -80,7 +80,7 @@ jobs:
       - run:
           name: Validate BPMN and Camunda form syntax
           command: |
-            python - <<'PY'
+            python - \<<'PY'
             from pathlib import Path
             import xml.etree.ElementTree as ET
             import json
