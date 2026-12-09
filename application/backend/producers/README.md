@@ -1,8 +1,4 @@
-# G43 — Marketplace automation
-
-Python job workers connect Camunda 8 SaaS to a shared local SQLite database for producer product listing, inventory management and catalogue browsing/searching. The 13 job types use the `g43-` prefix to reduce clashes on the teaching cluster.
-
-## Setup (Windows PowerShell)
+# Setup (Windows PowerShell)
 
 From the repository root:
 
@@ -31,4 +27,4 @@ Deploy the BPMN and its associated forms together from each of the three folders
 - `main.py` and `workers.py`: SDK configuration and job registration.
 - `test_*.py`: offline unit tests.
 
-`products.sqlite3` is created locally when required; start by publishing a product before testing inventory or catalogue. Credentials, databases and virtual environments must not be committed. The prototype uses simulated certification, simplified sales rules and no order reservations. Executable diagrams are separate from the group's conceptual BPMN models.
+`products.sqlite3` is created locally when required; start by publishing a product before testing inventory or catalogue. Credentials, databases and virtual environments must not be committed. The prototype uses simulated data.
