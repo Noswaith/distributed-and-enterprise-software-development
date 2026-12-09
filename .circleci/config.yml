@@ -1,20 +1,131 @@
+
 version: 2.1
 
 jobs:
+  # Check that the project directories exist
   verify-structure:
     docker:
       - image: cimg/base:stable
     steps:
       - checkout
+
       - run:
           name: Verify project structure
           command: |
-            test -d application/frontend
-            test -d application/backend
-            test -d application/database
+            for dir in application/frontend \
+                       application/backend \
+                       application/database \
+                       diagrams \
+                       docs \
+                       testing; do
+              if [ -d "$dir" ]; then
+                echo "[PASS] $dir exists"
+              else
+                echo "[FAIL] $dir is missing"
+                exit 1
+              fi
+            done
             echo "Project structure verified!"
 
+  # Test the producer backend
+  test-producers:
+    docker:
+      - image: cimg/python:3.14
+    steps:
+      - checkout
+
+      - run:
+          name: Install Python dependencies
+          working_directory: application/backend/producers
+          command: |
+            python -m pip install -r requirements-dev.txt
+
+      - run:
+          name: Verify Python syntax
+          working_directory: application/backend/producers
+          command: |
+            python -m py_compile *.py
+
+      - run:
+          name: Run producer unit tests
+          working_directory: application/backend/producers
+          command: |
+            mkdir -p test-results/junit
+
+            python -m pytest -v \
+              test_catalogue.py \
+              test_inventory.py \
+              test_logic.py \
+              --junitxml=test-results/junit/results.xml \
+              --cov=catalogue_logic \
+              --cov=inventory_logic \
+              --cov=logic \
+              --cov-report=term-missing \
+              --cov-report=html:test-results/coverage \
+              --cov-report=xml:test-results/coverage.xml
+
+      - store_test_results:
+          path: application/backend/producers/test-results/junit
+
+      - store_artifacts:
+          path: application/backend/producers/test-results
+
+  # Check BPMN diagrams and Camunda forms
+  validate-diagrams:
+    docker:
+      - image: cimg/python:3.14
+    steps:
+      - checkout
+
+      - run:
+          name: Validate BPMN and Camunda form syntax
+          command: |
+            python - <<'PY'
+            from pathlib import Path
+            import xml.etree.ElementTree as ET
+            import json
+
+            errors = []
+            diagrams = list(Path("diagrams").rglob("*.bpmn"))
+            forms = list(Path("diagrams").rglob("*.form"))
+
+            if not diagrams:
+                errors.append("No BPMN files found")
+
+            for file in diagrams:
+                try:
+                    ET.parse(file)
+                    print(f"[PASS] {file}")
+                except Exception as error:
+                    errors.append(f"{file}: {error}")
+
+            for file in forms:
+                try:
+                    with file.open(encoding="utf-8-sig") as f:
+                        json.load(f)
+                    print(f"[PASS] {file}")
+                except Exception as error:
+                    errors.append(f"{file}: {error}")
+
+            if errors:
+                for error in errors:
+                    print(f"[FAIL] {error}")
+                raise SystemExit(1)
+
+            print(f"Checked {len(diagrams)} BPMN diagrams")
+            print(f"Checked {len(forms)} Camunda forms")
+            PY
+
+# Define the order in which jobs execute
 workflows:
   project-checks:
     jobs:
       - verify-structure
+
+      - test-producers:
+          requires:
+            - verify-structure
+
+      - validate-diagrams:
+          requires:
+            - verify-structure

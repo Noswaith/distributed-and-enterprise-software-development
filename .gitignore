@@ -25,3 +25,13 @@ credentials*.txt
 *.sqlite3-*
 *.db
 *.db-*
+
+# Automated test reports
+test-results/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Generated directory listings
+tree.txt
