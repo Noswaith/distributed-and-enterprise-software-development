@@ -1,40 +1,54 @@
+# G43 - BPMN test table
+
+Testing conducted between 6 and 10 December 2026.
+
+**Results key:**
+- **Offline PASS** - Verified against automated Python tests or supplementary logic checks.
+- **Live PASS (recorded)** - Individual outcome supported by Camunda Operate, Tasklist or database evidence.
+- **Live PASS (reported)** - Individual live test completed successfully, as confirmed by the tester.
+- **Live reported** - Successful execution of the wider workflow or test group confirmed, but individual test evidence not recorded.
+- **Live pending** - Individual live test not yet verified. Conditional or partially evidenced results are explicitly identified.
+
+Offline tests verify business logic but do not independently prove BPMN routing or Tasklist behaviour. Offline and live tests may use different equivalent input values.
+
+The regression suite was successfully rerun on the developer's PC on 9 December 2026, with all 36 unit tests passing in 1.509 seconds. The accompanying `G43_offline_test_evidence.txt` records a separate offline run of the same suite and three supplementary checks for T02, T07 and T08.
+
 |No. | BPMN model | Test purpose              | Test name           | Test data | Desired result | Test results (pass/fail) |
 |----|------------|---------------------------|---------------------|-----------|----------------|--------------------------|
-| 1  | Use Case 1 | Product detail validation | `test_valid` | Valid details: "Apple", "Local apples", Fruit and vegetables, £1.20, qty 10, available 2026-01-01 to 2026-12-31, Demo Farm | Product details accepted |Pass|
-| 2  | Use Case 1 | Product detail validation | `test_missing_name`          |Product name blank           | Error: detailsValid = false                                       | Pass |
-| 3  | Use Case 1 | Product detail validation | `test_negative_price`        | Price -1                    | Error: detailsValid = false                                       | Pass |
-| 4  | Use Case 1 | Product detail validation | `test_bad_quantity`          | Qty -1, 1.5, True, "NaN"    | Error: detailsValid = false for each                              | Pass |
-| 5  | Use Case 1 | Product detail validation | `test_zero_stock_valid`      | Qty 0                       | Product details accepted                                          | Pass |
-| 6  | Use Case 1 | Product detail validation | `test_bad_dates`             | availableFrom 2027-01-01 (after availableTo); availableFrom "bad" | Error: detailsValid = false | Pass |
-| 7  | Use Case 1 | Organic claim validation  | `test_organic_requires_code` | Organic claimed, no certification code | Error: detailsValid = false                            | Pass |
-| 8  | Use Case 1 | Organic claim validation  | `test_demo_verification`     | "DEMO-VALID"                | Status VERIFIED, product published with organic claim             | Pass |
-| 9  | Use Case 1 | Organic claim validation  | `test_demo_verification`     | "DEMO-OFFLINE"              | Status UNAVAILABLE                                                | Pass |
-| 10 | Use Case 1 | Organic claim validation  | `test_demo_verification`     | "wrong"                     | Status REJECTED                                                   | Pass |
-| 11 | Use Case 1 | Organic claim validation  | `test_unverified_cannot_publish` | Organic claimed, code "wrong", publish attempted | Not published (ValueError), requested to reenter credentials | Pass |
-| 12 | Use Case 1 | Organic claim validation  | `test_pending` (test_logic)  | Organic claimed, code "DEMO-OFFLINE", stored as pending| Status PENDING_VERIFICATION, not available | Pass |
-| 13 | Use Case 1 | Publish listing           | `test_publish_retry`         | Valid listing, ID 123, stored twice | Same result both times, only 1 database row               | Pass |
-| 14 | Use Case 1 | Publish listing           | `test_unavailable`           | Qty 0; availableTo 2026-11-30 (past)| Both stored as unavailable                                | Pass |
-| 15 | Use Case 1 | Update stock count        | `test_json_and_columns`      | Set stock 20 -> 100         | Stock 100; still PUBLISHED, other details unchanged               | Pass |
-| 16 | Use Case 1 | Update stock count        | `test_final_worker_uses_current_stock`| Set stock 100 -> 0 | Item unavailable                                                  | Pass |
-| 17 | Use Case 1 | Update stock count        | `test_zero`                  | Set stock to 0              | Stock 0, item set as unavailable                                  | Pass |
-| 18 | Use Case 1 | Update stock count        | `test_replenish`             | Set stock 0 -> 100          | Status available                                                  | Pass |
-| 19 | Use Case 1 | Update stock count        | `test_repeat_update`         |Same update (stock 100) sent twice| Identical reults, stock set to 100                           | Pass |
-| 20 | Use Case 1 | Update stock count        | `test_invalid_quantity`      |Qty -1; 1.5; True; "NaN"; 2^63| Error: inventoryValid = false, stock stays unchanged             | Pass |
-| 21 | Use Case 1 | Update season dates       | `test_invalid_dates`         | availableFrom "bad"; 2028-01-01 (after availableTo) | Error: inventoryValid = false, whole update rejected (stock unchanged)| Pass |
-| 22 | Use Case 1 | Update season dates       | `test_expired`               | availableTo 2026-11-30 (today 2026-12-06) | Out of season, item unavailable                     | Pass |
-| 23 | Use Case 1 | Update season dates       | `test_future`                | availableFrom 2027-01-01    | Item unavailable                                                  | Pass |
-| 24 | Use Case 1 | Update season dates       | `test_restore`               | Expired, then dates reset to 2026-01-01 to 2027-12-31 | Item available again                    | Pass |
-| 25 | Use Case 1 | Update stock count        | `test_unknown_id`            | Product ID "missing"        | Error: inventoryValid = false                                     | Pass |
-| 26 | Use Case 1 | Update stock count        | `test_pending` (test_inventory) | Update product pending organic verification | Error: inventoryValid = false, stays unavailable | Pass |
-| 27 | Use Case 1 | Keyword search            | `test_search_case_insensitive`| search "APPLE"                               | 1 result (Apple), in stock                      | Pass |
-| 28 | Use Case 1 | Browse by category        | `test_browse`                | category "Fruit and vegetables"               | Apple and Onion listed                          | Pass |
-| 29 | Use Case 1 | Hide unverified products  | `test_pending_hidden`        | Search "strawberry" (pending verification)    | No results                                      | Pass |
-| 30 | Use Case 1 | Out-of-stock handling     | `test_zero_stock`            | Search "Onion" (stock 0)                      | Result found flagged unavailable                | Pass |
-| 31 | Use Case 1 | No matching products      | `test_no_matches`            | Search "Dragonfruit"                          | No results                                      | Pass |
-| 32 | Use Case 1 | Empty search              | `test_empty_term`            | Search " "  (spaces only)                     | No results                                      | Pass |
-| 33 | Use Case 1 | Browse by category        | `test_other_category`        | Category "Other"                              | Jam listed                                      | Pass |
-| 34 | Use Case 1 | Catalogue shows updated stock | `test_updated_stock`     | Apple stock set to 100, search "apple"        | Result shows stock 100                          | Pass |
-| 35 | Use Case 1 | Catalogue respects season | `test_expired_season`        | Apple availableTo 2026-11-30, search "apple"  | Not in stock                                    | Pass |
-| 36 | Use Case 1 | Catalogue unavailable     | `test_missing_database`      | Database file missing                         | Error: catalogueOk = false, no new database created, next step also fails | Pass |
-| 37 | Use Case 1 | Invalid search input      | `test_sql_literal`           | Search "' OR 1=1 --"                          | No results, treated as plain text               | Pass |
-| 38 | Use Case 1 | Sales rules               | `test_price_unchanged`       | Search "apple"                                | Sales price equals list price (£1.20)           | Pass |
+| 1  | Producer Automation  | Product detail validation | `test_valid` | Valid details: "Apple", "Local apples", Fruit and vegetables, £1.20, qty 10, available 2026-01-01 to 2026-12-31, Demo Farm | Details accepted; listing published | Offline PASS (`test_valid`); Live PASS (recorded): Apple stored as `PUBLISHED` |
+| 2  | Producer Automation  | Product detail validation | `test_missing_name`          |Product name blank           | Error: detailsValid = false | Offline PASS (supplementary empty-input check); Live PASS (reported): mandatory field validation prevented empty form submission; no product was published. |
+| 3  | Producer Automation  | Product detail validation | `test_negative_price`        | Pear, price -1.5; Correct price to 1.5 | Invalid price rejected, correction requested; corrected listing published | Offline PASS (`test_negative_price`); Live reported: Pear subsequently stored as `PUBLISHED`; correction path screenshot to confirm |
+| 4  | Producer Automation  | Product detail validation | `test_bad_quantity`          | Qty -1, 1.5, True, "NaN"    | Error: detailsValid = false for each | Offline PASS (`test_bad_quantity`); Live PASS (recorded): Operate confirmed validation error and correction pathway; SQLite returned no matching product. |
+| 5  | Producer Automation  | Product detail validation | `test_zero_stock_valid`      | Qty 0                       | Product details accepted | Offline PASS (`test_zero_stock_valid`, `test_unavailable`); Live PASS (recorded): Onion published, quantity 0, available=0 |
+| 6  | Producer Automation  | Product detail validation | `test_bad_dates`             | availableFrom 2027-01-01 (after availableTo); availableFrom "bad" | Invalid date range rejected; correction requested | Offline PASS (`test_bad_dates`); Live PASS (recorded): Operate confirmed date validation error and correct routing to correction task. |
+| 7  | Producer Automation  | Organic claim validation  | `test_organic_requires_code` | Organic claimed, no certification code | Validation rejects product details and requests correction | Offline PASS (`test_organic_requires_code`); Live PASS (recorded): Operate confirmed missing certification error and correct routing to correction task. |
+| 8  | Producer Automation  | Organic claim validation  | `test_demo_verification`     | `DEMO-INVALID`; correct to `DEMO-VALID` | Certification rejected; credentials corrected; product published as verified | Offline PASS (`test_demo_verification`); Live PASS (reported) for rejection and correction; final Potato record `VERIFIED` (recorded). |
+| 9  | Producer Automation  | Organic claim validation  | `test_demo_verification`     | "DEMO-OFFLINE"              | `PENDING_VERIFICATION`; not available or published | Offline PASS (`test_pending`); Live PASS (recorded): Strawberry pending, unavailable |
+| 10 | Producer Automation  |  Product Listing | Organic claim validation | Apple, organic claim unchecked | Product published without organic claim; `NOT_REQUIRED` | Live PASS (recorded): Apple, `PUBLISHED`, `NOT_REQUIRED`; Offline PASS (`test_publish_retry`) |
+| 12 | Producer Automation  | Organic claim validation  | `test_pending` (test_logic)  | Organic claimed, code "DEMO-OFFLINE", stored as pending| `PENDING_VERIFICATION`; not available or published | Offline PASS (`test_pending`); Live PASS (recorded): Strawberry pending, unavailable |
+| 13 | Producer Automation  | Publish listing           | `test_publish_retry`         | Valid listing, ID 123, stored twice | Same result both times, only 1 database row | Offline PASS (`test_publish_retry`); live retry not tested |
+| 14 | Producer Automation  | Publish listing           | `test_unavailable`           | Qty 0; availableTo 2026-11-30 (past)| Valid product published but unavailable | Offline PASS (`test_zero_stock_valid`, `test_unavailable`); Live PASS (recorded): Onion published, quantity 0, available=0 |
+| 15 | Inventory Update     | Update stock count        | `test_json_and_columns`      | Set stock 20 -> 100         | Stock 100; still PUBLISHED, other details unchanged               | Offline PASS |
+| 16 | Inventory Update     | Update stock count        | `test_final_worker_uses_current_stock`| Set stock 100 -> 0 | Item unavailable                                                  | Offline PASS; Live PASS |
+| 17 | Inventory Update     | Update stock count        | `test_zero`                  | Set stock to 0              | Stock 0, item set as unavailable | Offline PASS (`test_zero`); Live PASS (reported during T30): catalogue reflected zero stock and unavailable status. |
+| 18 | Inventory Update     | Update stock count        | `test_replenish`             | Set stock 0 -> 100          | Status available  | Offline PASS (`test_replenish`, using 100 units); Live PASS (reported during T30): stock replenished and catalogue availability restored. |
+| 19 | Inventory Update     | Update stock count        | `test_repeat_update`         |Same update (stock 100) sent twice| Identical reults, stock set to 100                           | Offline PASS |
+| 20 | Inventory Update     | Update stock count        | `test_invalid_quantity`      |Qty -1; 1.5; True; "NaN"; 2^63| Negative quantity rejected and correction requested | Offline PASS (`test_invalid_quantity`); Live PASS (recorded): Operate confirmed `inventoryValid=false`, quantity validation error and return to inventory correction task; subsequent SQLite check confirmed Apple stock remained 125. |
+| 21 | Inventory Update     | Update season dates       | `test_invalid_dates`         | availableFrom "bad"; 2028-01-01 (after availableTo) | Invalid date range rejected and correction requested | Offline PASS (`test_invalid_dates`); Live PASS (reported): invalid dates rejected and correction requested; subsequent SQLite check confirmed Apple stock remained 125. |
+| 22 | Inventory Update     | Update season dates       | `test_expired`               | availableTo 2026-11-30 (today 2026-12-06) | Out of season, `withinSeason = false`; unavailable | Offline PASS (`test_expired`); Live reported (inventory test group) |
+| 23 | Inventory Update     | Update season dates       | `test_future`                | availableFrom 2027-01-01    | Item unavailable                                                  | Offline PASS |
+| 24 | Inventory Update     | Update season dates       | `test_restore`               | Expired, then dates reset to 2026-01-01 to 2027-12-31 |  `withinSeason = true`; available | Offline PASS (`test_restore`); Live reported (inventory test group) |
+| 25 | Inventory Update     | Update stock count        | `test_unknown_id`            | Product ID 999999999; quantity 50; valid availability dates | Update rejected because product does not exist | Offline PASS (`test_unknown_id`); Live PASS (recorded): Operate returned `inventoryValid=false` and "Product not found or not published". |
+| 26 | Inventory Update     | Update stock count        | `test_pending` (test_inventory) | Update product pending organic verification | Error: inventoryValid = false, stays unavailable | Offline PASS |
+| 27 | Catalogue Automation | Keyword search            | `test_search_case_insensitive`| search "APPLE"                               | 1 result (Apple), in stock                      | Pass |
+| 28 | Catalogue Automation | Browse by category        | `test_browse`                | category "Fruit and vegetables"               | Apple and Onion listed                          | Pass |
+| 29 | Catalogue Automation | Hide unverified products  | `test_pending_hidden`        | Search "strawberry" (pending verification)    | No results                                      | Pass |
+| 30 | Catalogue Automation | Out-of-stock handling     | `test_zero_stock`            | Search "Onion" (stock 0)                      | Result found flagged unavailable                | Pass |
+| 31 | Catalogue Automation | No matching products      | `test_no_matches`            | Search "Dragonfruit"                          | No results                                      | Pass |
+| 32 | Catalogue Automation | Empty search              | `test_empty_term`            | Search " "  (spaces only)                     | No results                                      | Pass |
+| 33 | Catalogue Automation | Browse by category        | `test_other_category`        | Category "Other"                              | Jam listed                                      | Pass |
+| 34 | Catalogue Automation | Catalogue shows updated stock | `test_updated_stock`     | Apple stock set to 100, search "apple"        | Result shows stock 100                          | Pass |
+| 35 | Catalogue Automation | Catalogue respects season | `test_expired_season`        | Apple availableTo 2026-11-30, search "apple"  | Not in stock                                    | Pass |
+| 36 | Catalogue Automation | Catalogue unavailable     | `test_missing_database`      | Database file missing                         | Error: catalogueOk = false, no new database created, next step also fails | Pass |
+| 37 | Catalogue Automation | Invalid search input      | `test_sql_literal`           | Search "' OR 1=1 --"                          | No results, treated as plain text               | Pass |
+| 38 | Catalogue Automation | Sales rules               | `test_price_unchanged`       | Search "apple"                                | Sales price equals list price (£1.20)           | Pass |
