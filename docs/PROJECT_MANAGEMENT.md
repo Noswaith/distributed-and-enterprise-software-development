@@ -8,13 +8,14 @@
 
 |              To Do             |                   In Progress                  | In Review / Testing |                      Done                      |
 |:------------------------------:|:----------------------------------------------:|:-------------------:|:----------------------------------------------:|
-|Test scenarios (each path inc. error)|               Python automation                |                     | Create the 1st Use Case Diagram via Camunda.io |
+|Test scenarios (each path inc. error)|                              |                     | Create the 1st Use Case Diagram via Camunda.io |
 | Form validation? (+ check names match) |  Confirm Op BPMN matches executable BPMN  |                     |              Set up file structure             |
 |  Plan for task 1 integration into task 2  | Traceability table                                               |                     |                 Set up CircleCI                |
-|        |    Write up LESP into git repo                                            |                     |         Create supporting presentation         |
+|        |                                                |                     |         Create supporting presentation         |
 | Plan for task 1 integration into task 2 |                                                |                     | Expand on processes within the initial diagram |
 |                                |                                                |                     |                 i* Diagrams                    |
-|                                |                                                |                     |                Mild Automation                 |
+|                                |                                                |                     |                Mild Automation and Python Automation                 |
+| | | | Write up LESP into git repo |
 
 
 **Workflow:** To Do → In Progress → In Review / Testing → Done.
