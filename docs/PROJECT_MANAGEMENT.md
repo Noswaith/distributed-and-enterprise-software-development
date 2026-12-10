@@ -8,13 +8,16 @@
 
 |              To Do             |                   In Progress                  | In Review / Testing |                      Done                      |
 |:------------------------------:|:----------------------------------------------:|:-------------------:|:----------------------------------------------:|
-|Test scenarios (each path inc. error)|               Python automation                |                     | Create the 1st Use Case Diagram via Camunda.io |
-| Form validation? (+ check names match) |  Confirm Op BPMN matches executable BPMN  |                     |              Set up file structure             |
-|  Plan for task 1 integration into task 2  | Traceability table                                               |                     |                 Set up CircleCI                |
-|        |    Write up LESP into git repo                                            |                     |         Create supporting presentation         |
-| Plan for task 1 integration into task 2 |                                                |                     | Expand on processes within the initial diagram |
+||                              |                     | Create the 1st Use Case Diagram via Camunda.io |
+| |  Confirm Op BPMN matches executable BPMN  |                     |              Set up file structure             |
+| | Traceability table                                               |                     |                 Set up CircleCI                |
+|        |                                                |                     |         Create supporting presentation         |
+|  |                                                |                     | Expand on processes within the initial diagram |
 |                                |                                                |                     |                 i* Diagrams                    |
-|                                |                                                |                     |                Mild Automation                 |
+|                                |                                                |                     |                Mild Automation and Python Automation                 |
+| | | | Write up LESP into git repo |
+| | | | Test scenarios (each path inc. error) |
+| | | Plan for task 1 integration into task 2 | 
 
 
 **Workflow:** To Do → In Progress → In Review / Testing → Done.
@@ -36,10 +39,15 @@
 | Mild Automation | [Aron](https://github.com/Noswaith) | Medium | Done | |
 | Confirm Op BPMN matches executable BPMN | [Ori](https://github.com/Orion-Machin) | Low | Ongoing | |
 | Traceability table | [Ori](https://github.com/Orion-Machin) | Medium | Ongoing | |
-| LESP | [Aron](https://github.com/Noswaith), [Thomas](https://github.com/Werticus) | Low | Ongoing | |
-| Heavy Automation | [Aron](https://github.com/Noswaith) | High | Starting | |
+| LESP | [Thomas](https://github.com/Werticus) | Low | Done | |
+| Heavy Automation | [Aron](https://github.com/Noswaith) | High | Done | |
+
 
 ## Sprint Listings
+### Sprint 3:
+From: 2026-10-30 - 2026-12-10
+This sprint was focused around automation and finalising the form process, as well as testing it and the final pieces of paperwork. A lot of our operational quirks got squished as well as the python automation. We've now got several workers set up. Finalising would be the contribution matrix and formatting the testing table.
+
 ### Sprint 2:
 From: 2026-10-29 - 2026-11-19.
 
