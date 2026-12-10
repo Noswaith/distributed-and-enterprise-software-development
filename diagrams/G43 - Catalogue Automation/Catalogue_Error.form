@@ -1,0 +1,32 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 18,
+  "id": "g43-catalogue-error-form",
+  "components": [
+    {
+      "type": "text",
+      "id": "Intro",
+      "layout": {
+        "row": "Row_Intro",
+        "columns": null
+      },
+      "text": "# Temporary catalogue issue\n{{catalogueError}}\nComplete this task to finish the unsuccessful search."
+    },
+    {
+      "type": "button",
+      "id": "SubmitButton",
+      "layout": {
+        "row": "Row_SubmitButton",
+        "columns": null
+      },
+      "label": "Complete",
+      "action": "submit"
+    }
+  ],
+  "type": "default"
+}

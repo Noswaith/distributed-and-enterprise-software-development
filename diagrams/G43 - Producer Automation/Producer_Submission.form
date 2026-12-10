@@ -3,58 +3,48 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "19abde7"
+    "version": "ffa5534"
   },
-  "schemaVersion": 18,
+  "schemaVersion": 19,
   "id": "form-producer-listing-s2",
   "components": [
     {
+      "text": "# Producer product listing\nEnter the details below, then submit for marketplace validation.",
       "type": "text",
       "id": "Text_Intro",
       "layout": {
         "row": "Row_Text_Intro",
         "columns": null
-      },
-      "text": "# Producer product listing\nEnter the details below, then submit for marketplace validation."
+      }
     },
     {
+      "label": "Product name",
       "type": "textfield",
       "id": "Field_01",
       "layout": {
         "row": "Row_Field_01",
         "columns": null
       },
-      "label": "Product name",
       "key": "productName",
       "validate": {
         "required": true
       }
     },
     {
+      "label": "Description",
       "type": "textarea",
       "id": "Field_02",
       "layout": {
         "row": "Row_Field_02",
         "columns": null
       },
-      "label": "Description",
       "key": "description",
       "validate": {
         "required": true
       }
     },
     {
-      "type": "select",
-      "id": "Field_03",
-      "layout": {
-        "row": "Row_Field_03",
-        "columns": null
-      },
       "label": "Category",
-      "key": "category",
-      "validate": {
-        "required": true
-      },
       "values": [
         {
           "label": "Fruit and vegetables",
@@ -76,133 +66,145 @@
           "label": "Preserves and other",
           "value": "Preserves and other"
         }
-      ]
+      ],
+      "type": "select",
+      "id": "Field_03",
+      "layout": {
+        "row": "Row_Field_03",
+        "columns": null
+      },
+      "key": "category",
+      "validate": {
+        "required": true
+      }
     },
     {
+      "label": "Price (GBP)",
       "type": "number",
       "id": "Field_04",
       "layout": {
         "row": "Row_Field_04",
         "columns": null
       },
-      "label": "Price (GBP)",
       "key": "price",
       "validate": {
-        "required": true
+        "required": true,
+        "min": "0.01"
       }
     },
     {
+      "label": "Available quantity (units)",
       "type": "number",
       "id": "Field_05",
       "layout": {
         "row": "Row_Field_05",
         "columns": null
       },
-      "label": "Available quantity (units)",
       "key": "quantity",
       "validate": {
-        "required": true
+        "required": true,
+        "min": "1"
       }
     },
     {
+      "label": "Available from (YYYY-MM-DD)",
       "type": "textfield",
       "id": "Field_06",
       "layout": {
         "row": "Row_Field_06",
         "columns": null
       },
-      "label": "Available from (YYYY-MM-DD)",
       "key": "availableFrom",
       "validate": {
         "required": true
       }
     },
     {
+      "label": "Available until (YYYY-MM-DD)",
       "type": "textfield",
       "id": "Field_07",
       "layout": {
         "row": "Row_Field_07",
         "columns": null
       },
-      "label": "Available until (YYYY-MM-DD)",
       "key": "availableTo",
       "validate": {
         "required": true
       }
     },
     {
+      "label": "Farm origin",
       "type": "textfield",
       "id": "Field_08",
       "layout": {
         "row": "Row_Field_08",
         "columns": null
       },
-      "label": "Farm origin",
       "key": "farmOrigin",
       "validate": {
         "required": true
       }
     },
     {
+      "label": "Harvest date (YYYY-MM-DD, optional)",
       "type": "textfield",
       "id": "Field_09",
       "layout": {
         "row": "Row_Field_09",
         "columns": null
       },
-      "label": "Harvest date (YYYY-MM-DD, optional)",
       "key": "harvestDate"
     },
     {
+      "label": "Best-before date (YYYY-MM-DD, optional)",
       "type": "textfield",
       "id": "Field_10",
       "layout": {
         "row": "Row_Field_10",
         "columns": null
       },
-      "label": "Best-before date (YYYY-MM-DD, optional)",
       "key": "bestBefore"
     },
     {
+      "label": "Allergen details (if relevant)",
       "type": "textarea",
       "id": "Field_11",
       "layout": {
         "row": "Row_Field_11",
         "columns": null
       },
-      "label": "Allergen details (if relevant)",
       "key": "allergenDetails"
     },
     {
+      "label": "Organic certification claimed?",
       "type": "checkbox",
       "id": "Field_12",
       "layout": {
         "row": "Row_Field_12",
         "columns": null
       },
-      "label": "Organic certification claimed?",
       "key": "organicClaimed",
       "defaultValue": false
     },
     {
+      "label": "Certification code (if organic)",
       "type": "textfield",
       "id": "Field_13",
       "layout": {
         "row": "Row_Field_13",
         "columns": null
       },
-      "label": "Certification code (if organic)",
       "key": "certificationCode"
     },
     {
+      "label": "Submit for validation",
+      "action": "submit",
       "type": "button",
       "id": "Button_Submit",
       "layout": {
         "row": "Row_Button_Submit",
         "columns": null
-      },
-      "label": "Submit for validation",
-      "action": "submit"
+      }
     }
   ],
   "type": "default"

@@ -1,0 +1,84 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 18,
+  "id": "g43-inventory-update-form",
+  "components": [
+    {
+      "type": "text",
+      "id": "Intro",
+      "layout": {
+        "row": "Row_Intro",
+        "columns": null
+      },
+      "text": "# Inventory update\nEnter an existing published product ID, the new total stock and both availability dates.\nPrevious validation message (if any): {{inventoryErrors}}"
+    },
+    {
+      "type": "textfield",
+      "id": "Field_1",
+      "layout": {
+        "row": "Row_1",
+        "columns": null
+      },
+      "label": "Existing product ID (copy as text)",
+      "key": "productId",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "number",
+      "id": "Field_2",
+      "layout": {
+        "row": "Row_2",
+        "columns": null
+      },
+      "label": "New total stock (units)",
+      "key": "quantity",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "textfield",
+      "id": "Field_3",
+      "layout": {
+        "row": "Row_3",
+        "columns": null
+      },
+      "label": "Available from (YYYY-MM-DD)",
+      "key": "availableFrom",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "textfield",
+      "id": "Field_4",
+      "layout": {
+        "row": "Row_4",
+        "columns": null
+      },
+      "label": "Available until (YYYY-MM-DD)",
+      "key": "availableTo",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "button",
+      "id": "SubmitButton",
+      "layout": {
+        "row": "Row_Button",
+        "columns": null
+      },
+      "label": "Submit inventory update",
+      "action": "submit"
+    }
+  ],
+  "type": "default"
+}

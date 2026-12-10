@@ -1,12 +1,12 @@
 {
   "executionPlatform": "Camunda Cloud",
-  "executionPlatformVersion": "8.10.0",
+  "executionPlatformVersion": "8.9.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "19abde7"
+    "version": "8e29e09"
   },
   "schemaVersion": 18,
-  "id": "catalogue-search-form",
+  "id": "g43-catalogue-search-form",
   "components": [
     {
       "type": "text",
@@ -67,8 +67,8 @@
           "value": "Bakery"
         },
         {
-          "label": "Other",
-          "value": "Other"
+          "label": "Preserves and other",
+          "value": "Preserves and other"
         }
       ]
     },
@@ -81,6 +81,16 @@
       },
       "label": "Search keywords (search mode)",
       "key": "searchTerm"
+    },
+    {
+      "type": "button",
+      "id": "SubmitButton",
+      "layout": {
+        "row": "Row_SubmitButton",
+        "columns": null
+      },
+      "label": "Complete",
+      "action": "submit"
     }
   ],
   "type": "default"

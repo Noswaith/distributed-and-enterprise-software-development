@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_G43_Inventory" targetNamespace="https://regional-food-network.example.edu/g43" exporter="Camunda Web Modeler" exporterVersion="dba495b" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+  <bpmn:process id="G43_InventoryUpdate_Sprint2" name="G43 - Inventory Update" isExecutable="true">
+    <bpmn:startEvent id="Start" name="Inventory update requested">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Submit" name="Enter inventory update">
+      <bpmn:extensionElements>
+        <zeebe:formDefinition formId="g43-inventory-update-form" bindingType="deployment" />
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_039smxt</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Record" name="Record stock or seasonal availability update">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="g43-record-inventory-update" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Valid" name="Update valid?" default="F4">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Season" name="Within seasonal availability?" default="F7">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Stock" name="Quantity greater than zero?" default="F9">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="MergeUnavailable">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Available" name="Set product AVAILABLE for new orders">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="g43-set-product-available" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Unavailable" name="Set product UNAVAILABLE for new orders">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="g43-set-product-unavailable" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndAvailable" name="Status updated">
+      <bpmn:incoming>F11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="EndUnavailable" name="Status updated">
+      <bpmn:incoming>F12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Gateway_1gj7vtc" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Submit" targetRef="Record" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Record" targetRef="Valid" />
+    <bpmn:sequenceFlow id="F4" name="No - correct update" sourceRef="Valid" targetRef="Gateway_1gj7vtc" />
+    <bpmn:sequenceFlow id="F5" name="Yes" sourceRef="Valid" targetRef="Season">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= inventoryValid = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F6" name="Yes" sourceRef="Season" targetRef="Stock">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= withinSeason = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F7" name="No" sourceRef="Season" targetRef="MergeUnavailable" />
+    <bpmn:sequenceFlow id="F8" name="Yes" sourceRef="Stock" targetRef="Available">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= quantity &gt; 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F9" name="No" sourceRef="Stock" targetRef="MergeUnavailable" />
+    <bpmn:sequenceFlow id="F10" sourceRef="MergeUnavailable" targetRef="Unavailable" />
+    <bpmn:sequenceFlow id="F11" sourceRef="Available" targetRef="EndAvailable" />
+    <bpmn:sequenceFlow id="F12" sourceRef="Unavailable" targetRef="EndUnavailable" />
+    <bpmn:exclusiveGateway id="Gateway_1gj7vtc">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>Flow_039smxt</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_039smxt" sourceRef="Gateway_1gj7vtc" targetRef="Submit" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="G43_InventoryUpdate_Sprint2">
+      <bpmndi:BPMNShape id="Submit_di" bpmnElement="Submit">
+        <dc:Bounds x="190" y="160" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Record_di" bpmnElement="Record">
+        <dc:Bounds x="370" y="160" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Valid_di" bpmnElement="Valid" isMarkerVisible="true">
+        <dc:Bounds x="565" y="175" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="555" y="232" width="70" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Season_di" bpmnElement="Season" isMarkerVisible="true">
+        <dc:Bounds x="680" y="175" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="660" y="125" width="90" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Stock_di" bpmnElement="Stock" isMarkerVisible="true">
+        <dc:Bounds x="800" y="175" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="780" y="125" width="90" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Merge_di" bpmnElement="MergeUnavailable" isMarkerVisible="true">
+        <dc:Bounds x="800" y="325" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Available_di" bpmnElement="Available">
+        <dc:Bounds x="915" y="160" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Unavailable_di" bpmnElement="Unavailable">
+        <dc:Bounds x="915" y="310" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndAvailable_di" bpmnElement="EndAvailable">
+        <dc:Bounds x="1110" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1090" y="225" width="80" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndUnavailable_di" bpmnElement="EndUnavailable">
+        <dc:Bounds x="1110" y="332" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1090" y="375" width="80" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="-18" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-45" y="225" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1gj7vtc_di" bpmnElement="Gateway_1gj7vtc" isMarkerVisible="true">
+        <dc:Bounds x="85" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="18" y="200" />
+        <di:waypoint x="85" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="310" y="200" />
+        <di:waypoint x="370" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="510" y="200" />
+        <di:waypoint x="565" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="590" y="175" />
+        <di:waypoint x="590" y="90" />
+        <di:waypoint x="110" y="90" />
+        <di:waypoint x="110" y="175" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="288" y="68" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="615" y="200" />
+        <di:waypoint x="680" y="200" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="637" y="180" width="25" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="730" y="200" />
+        <di:waypoint x="800" y="200" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="754" y="180" width="25" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="705" y="225" />
+        <di:waypoint x="705" y="350" />
+        <di:waypoint x="800" y="350" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="712" y="278" width="20" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="850" y="200" />
+        <di:waypoint x="915" y="200" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="871" y="180" width="25" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="825" y="225" />
+        <di:waypoint x="825" y="325" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="833" y="270" width="20" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="850" y="350" />
+        <di:waypoint x="915" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1055" y="200" />
+        <di:waypoint x="1110" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="1055" y="350" />
+        <di:waypoint x="1110" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_039smxt_di" bpmnElement="Flow_039smxt">
+        <di:waypoint x="135" y="200" />
+        <di:waypoint x="190" y="200" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
